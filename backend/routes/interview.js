@@ -126,7 +126,7 @@ Return ONLY the question text.
 `;
 
     const result = await ollama.generate({
-      model: "gemma3:4b",
+      model: "llama3",
       prompt,
     });
 
@@ -195,7 +195,7 @@ Answer: ${answer}
 `;
 
     const result = await ollama.generate({
-      model: "gemma3:4b",
+      model: "llama3",
       prompt,
     });
 
@@ -319,7 +319,8 @@ router.get("/:interviewId", authMiddleware, async (req, res) => {
 
     const interview = await Interview.findById(interviewId);
 
-    if (!interview) return res.status(404).json({ error: "Interview not found" });
+    if (!interview)
+      return res.status(404).json({ error: "Interview not found" });
 
     if (interview.user.toString() !== req.user.id) {
       return res.status(403).json({ error: "Unauthorized access" });
